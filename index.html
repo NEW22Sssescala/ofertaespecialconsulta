@@ -1,0 +1,767 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Seu Certificado de Direitos — Última Oferta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TKS4B7VG');</script>
+<!-- End Google Tag Manager -->
+
+<style>
+  :root {
+    --green: #22c55e;
+    --green-dark: #16a34a;
+    --green-bg: #f0fdf4;
+    --red: #dc2626;
+    --gold: #d97706;
+    --gold-bg: #fffbeb;
+    --gold-border: #fcd34d;
+    --blue: #1d4ed8;
+    --blue-bg: #eff6ff;
+    --blue-border: #bfdbfe;
+    --dark: #111827;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --bg: #f9fafb;
+    --white: #ffffff;
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --highlight: #fef08a;
+    --cert-bg: #fffef5;
+    --cert-border: #d4af37;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; min-height: 100dvh; }
+
+  /* ── TOP BAR ── */
+  .top-bar { background: var(--white); border-bottom: 1px solid var(--border); padding: 10px 16px; position: sticky; top: 0; z-index: 200; box-shadow: 0 1px 4px rgba(0,0,0,0.06); display: flex; align-items: center; }
+  .logo-slot { height: 38px; width: auto; max-width: 160px; object-fit: contain; display: block; }
+  .logo-placeholder { height: 38px; width: 130px; border-radius: 8px; border: 2px dashed var(--border); background: #f3f4f6; display: flex; align-items: center; justify-content: center; font-size: 0.62rem; font-weight: 700; color: #9ca3af; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* ── ALERT BAR ── */
+  .alert-bar { background: var(--red); color: #fff; text-align: center; padding: 10px 16px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em; animation: pulse-bar 2.4s ease-in-out infinite; }
+  @keyframes pulse-bar { 0%,100% { background: #dc2626; } 50% { background: #b91c1c; } }
+
+  /* ── LAYOUT ── */
+  .wrapper { max-width: 480px; margin: 0 auto; padding: 0 16px 72px; }
+
+  /* ── LOADING ── */
+  #loading {
+    min-height: calc(100dvh - 60px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 32px 8px; text-align: center;
+    opacity: 0; animation: fadeUp 0.5s ease forwards 0.1s;
+  }
+
+  /* printing animation */
+  .printer-wrap { position: relative; width: 90px; margin-bottom: 28px; }
+  .printer-body { width: 90px; height: 50px; background: #1f2937; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
+  .printer-body::before { content: ''; position: absolute; top: 12px; left: 14px; right: 14px; height: 6px; background: #374151; border-radius: 3px; }
+  .printer-body::after { content: ''; position: absolute; top: 26px; left: 14px; right: 14px; height: 6px; background: #374151; border-radius: 3px; }
+  .printer-light { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); position: absolute; right: 12px; top: 50%; transform: translateY(-50%); animation: lightBlink 1s ease-in-out infinite; }
+  @keyframes lightBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .paper-out {
+    width: 64px; height: 0; background: var(--white); border: 1.5px solid #e5e7eb;
+    border-top: none; border-radius: 0 0 4px 4px;
+    margin: 0 auto; position: relative; z-index: 1;
+    animation: paperGrow 3s ease-out infinite;
+    overflow: hidden;
+  }
+  .paper-line { height: 3px; background: #e5e7eb; border-radius: 2px; margin: 5px 8px 0; }
+  .paper-line.green { background: rgba(34,197,94,0.4); }
+  @keyframes paperGrow {
+    0%   { height: 0; }
+    30%  { height: 20px; }
+    60%  { height: 40px; }
+    85%  { height: 50px; }
+    100% { height: 50px; }
+  }
+
+  .loading-hook { font-size: clamp(1.3rem, 5.5vw, 1.75rem); font-weight: 900; color: var(--dark); letter-spacing: -0.02em; line-height: 1.22; margin-bottom: 10px; }
+  .loading-hook .accent { color: var(--green-dark); }
+  .loading-sub { font-size: 0.88rem; color: var(--muted); font-weight: 500; line-height: 1.6; max-width: 300px; margin: 0 auto 28px; }
+
+  .typing-dots { display: inline-flex; gap: 4px; margin-left: 4px; vertical-align: middle; }
+  .typing-dots span { width: 5px; height: 5px; border-radius: 50%; background: var(--green-dark); display: inline-block; animation: typingBounce 1.2s ease-in-out infinite; }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
+
+  .scan-lines { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 8px; }
+  .scan-row { display: flex; align-items: center; gap: 10px; }
+  .scan-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); white-space: nowrap; min-width: 140px; text-align: left; }
+  .scan-bar { flex: 1; height: 6px; background: #e5e7eb; border-radius: 100px; overflow: hidden; }
+  .scan-bar-fill { height: 100%; width: 0%; border-radius: 100px; background: linear-gradient(90deg, var(--green), var(--green-dark)); }
+  .scan-status { font-size: 0.7rem; font-weight: 800; min-width: 70px; text-align: right; }
+  .scan-status.searching { color: var(--muted); }
+  .scan-status.found { color: var(--green-dark); }
+  .scan-status.analyzing { color: var(--gold); }
+
+  /* ── RESULT ── */
+  #result { display: none; }
+  #result.visible { display: block; animation: fadeUp 0.6s ease forwards; }
+
+  /* ── HEADER ── */
+  .result-header { text-align: center; padding: 22px 0 14px; }
+  .rh-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 14px; }
+  .result-header h1 { font-size: clamp(1.2rem, 5.5vw, 1.65rem); font-weight: 900; line-height: 1.28; color: var(--dark); letter-spacing: -0.02em; }
+  .result-header h1 .name-prefix { color: var(--green-dark); }
+  .result-header .rh-sub { font-size: 0.88rem; color: var(--muted); margin-top: 10px; line-height: 1.6; font-weight: 500; }
+
+  /* ── CERTIFICATE ── */
+  .cert-wrap {
+    margin-bottom: 18px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.2s;
+    position: relative;
+  }
+  .cert-glow {
+    position: absolute; inset: -4px; border-radius: calc(var(--radius) + 4px);
+    background: linear-gradient(135deg, #d4af37, #f0d060, #d4af37);
+    filter: blur(6px); opacity: 0.5; animation: certGlow 3s ease-in-out infinite;
+  }
+  @keyframes certGlow { 0%,100% { opacity: 0.4; } 50% { opacity: 0.7; } }
+
+  .cert {
+    background: var(--cert-bg); border-radius: var(--radius);
+    border: 2px solid var(--cert-border);
+    padding: 0; overflow: hidden; position: relative;
+    box-shadow: var(--shadow-md);
+  }
+
+  /* cert header strip */
+  .cert-header {
+    background: linear-gradient(135deg, #0f172a, #1e3a2a);
+    padding: 14px 18px; display: flex; align-items: center; gap: 12px;
+  }
+  .cert-seal {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, #d4af37, #f0d060);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(212,175,55,0.5);
+  }
+  .cert-header-text { flex: 1; }
+  .cert-header-text .cht-title { font-size: 0.72rem; font-weight: 800; color: #d4af37; letter-spacing: 0.1em; text-transform: uppercase; }
+  .cert-header-text .cht-sub { font-size: 0.65rem; font-weight: 600; color: #94a3b8; margin-top: 2px; }
+  .cert-badge { background: var(--green-dark); color: #fff; font-size: 0.6rem; font-weight: 800; padding: 3px 8px; border-radius: 100px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* cert body */
+  .cert-body { padding: 16px 18px; }
+  .cert-field { margin-bottom: 12px; }
+  .cert-field:last-child { margin-bottom: 0; }
+  .cf-label { font-size: 0.62rem; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; }
+  .cf-value { font-size: 0.9rem; font-weight: 800; color: var(--dark); }
+  .cf-value.highlight-name { background: var(--highlight); padding: 2px 8px; border-radius: 5px; display: inline-block; }
+  .cf-value.cert-total { font-size: 1.25rem; color: var(--green-dark); letter-spacing: -0.02em; }
+  .cf-value.cert-proto { font-family: 'Courier New', monospace; font-size: 0.82rem; color: var(--blue); background: var(--blue-bg); padding: 4px 10px; border-radius: 6px; display: inline-block; }
+
+  .cert-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--cert-border), transparent); margin: 12px 0; }
+
+  /* cert footer */
+  .cert-footer { background: #f8f6ef; border-top: 1px solid #ede8d0; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; }
+  .cert-footer .cf-valid { font-size: 0.65rem; font-weight: 700; color: var(--muted); }
+  .cert-footer .cf-stamp { font-size: 0.65rem; font-weight: 800; color: var(--green-dark); display: flex; align-items: center; gap: 4px; }
+  .cert-footer .cf-stamp::before { content: '✓'; font-size: 0.75rem; }
+
+  /* blurred cert overlay — unlocks on purchase */
+  .cert-locked {
+    position: absolute; inset: 0; border-radius: var(--radius);
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    background: rgba(249,250,251,0.6);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px;
+  }
+  .cert-locked .cl-icon { font-size: 2rem; }
+  .cert-locked .cl-text { font-size: 0.82rem; font-weight: 800; color: var(--dark); text-align: center; line-height: 1.4; }
+  .cert-locked .cl-text span { color: var(--green-dark); }
+
+  /* ── LIST OF BENEFICIARIES ── */
+  .list-card {
+    background: var(--white); border-radius: var(--radius); padding: 18px 16px; margin-bottom: 18px;
+    border: 1.5px solid var(--border); box-shadow: var(--shadow-md);
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.38s;
+    overflow: hidden; position: relative;
+  }
+  .list-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #d4af37, var(--green), #d4af37); }
+  .list-card h2 { font-size: 0.75rem; font-weight: 800; color: var(--muted); letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
+  .list-card h2::before { content: ''; display: block; width: 3px; height: 14px; background: var(--green-dark); border-radius: 2px; flex-shrink: 0; }
+
+  .bene-table { width: 100%; border-collapse: collapse; }
+  .bene-table thead tr { border-bottom: 1.5px solid var(--border); }
+  .bene-table thead th { font-size: 0.65rem; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; padding: 0 0 7px; text-align: left; }
+  .bene-table thead th:nth-child(2) { text-align: center; }
+  .bene-table thead th:last-child { text-align: right; }
+  .bene-table tbody tr { border-bottom: 1px solid #f3f4f6; }
+  .bene-table tbody tr:last-child { border-bottom: none; }
+  .bene-table tbody td { padding: 8px 0; font-size: 0.8rem; font-weight: 600; color: var(--muted); vertical-align: middle; }
+  .bene-table tbody td:nth-child(2) { text-align: center; font-family: 'Courier New', monospace; font-size: 0.72rem; }
+  .bene-table tbody td:last-child { text-align: right; font-weight: 700; }
+
+  /* lead row */
+  .bene-table tbody tr.lead-row td { color: var(--dark); font-weight: 800; }
+  .bene-table tbody tr.lead-row { background: rgba(254,240,138,0.25); }
+  .hl-name { background: var(--highlight); padding: 1px 6px; border-radius: 4px; }
+  .hl-val { color: var(--green-dark); font-size: 0.84rem; font-weight: 900; }
+  .lead-arrow { color: var(--red); font-size: 0.65rem; font-weight: 900; margin-left: 4px; animation: blink 1.2s ease-in-out infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+  /* fade bottom of table — list continues beyond view */
+  .list-fade { height: 28px; background: linear-gradient(to bottom, transparent, var(--white)); margin: -28px -16px 0; position: relative; z-index: 2; }
+  .list-more { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-align: center; padding: 8px 0 0; }
+
+  /* ── VALUE PREVIEW — blurred until purchase ── */
+  .preview-box {
+    background: var(--white); border-radius: var(--radius); padding: 20px 18px; margin-bottom: 18px;
+    border: 1.5px solid #bbf7d0; box-shadow: var(--shadow-md); text-align: center;
+    position: relative; overflow: hidden;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.52s;
+  }
+  .preview-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--green), #86efac, var(--gold)); }
+  .preview-box .pb-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .pb-total { font-size: clamp(2.2rem, 9vw, 3rem); font-weight: 900; color: var(--green-dark); line-height: 1; letter-spacing: -0.03em; filter: blur(6px); transition: filter 0.8s ease; }
+  .pb-total.reveal { filter: blur(0); }
+  .pb-total.pop { animation: popScale 0.35s ease forwards; }
+  @keyframes popScale { 0% { transform: scale(1); } 50% { transform: scale(1.07); } 100% { transform: scale(1); } }
+  .pb-note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; font-weight: 500; line-height: 1.5; }
+  .pb-unlock { font-size: 0.75rem; font-weight: 800; color: var(--blue); margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .pb-unlock svg { width: 13px; height: 13px; }
+
+  /* ── WHAT'S INSIDE ── */
+  .inside-box {
+    background: linear-gradient(135deg, #0f172a, #1a2e1f);
+    border-radius: var(--radius); padding: 20px 18px; margin-bottom: 18px;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.65s;
+  }
+  .inside-box h2 { font-size: 0.75rem; font-weight: 800; color: #94a3b8; letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 14px; }
+  .inside-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .inside-item:last-child { margin-bottom: 0; }
+  .ii-icon { width: 32px; height: 32px; border-radius: 8px; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+  .ii-text .ii-title { font-size: 0.86rem; font-weight: 700; color: #f1f5f9; }
+  .ii-text .ii-desc { font-size: 0.74rem; font-weight: 500; color: #94a3b8; margin-top: 2px; line-height: 1.4; }
+
+  /* ── LAST OFFER BADGE ── */
+  .last-offer {
+    background: #fef2f2; border: 2px solid #fca5a5; border-radius: var(--radius);
+    padding: 16px; margin-bottom: 18px; text-align: center;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.78s;
+  }
+  .last-offer .lo-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .last-offer .lo-title { font-size: 0.9rem; font-weight: 900; color: #991b1b; margin-bottom: 6px; }
+  .last-offer .lo-text { font-size: 0.8rem; font-weight: 600; color: #7f1d1d; line-height: 1.6; }
+
+  /* ── FEE BOX ── */
+  .fee-box {
+    background: linear-gradient(135deg, rgba(34,197,94,0.07), rgba(34,197,94,0.03));
+    border: 2px solid var(--green); border-radius: var(--radius);
+    padding: 24px 20px; margin-bottom: 18px; text-align: center;
+    box-shadow: 0 6px 24px rgba(22,163,74,0.12);
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.88s;
+  }
+  .fee-box .fb-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .price-stack { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 4px; }
+  .price-stack .orig { font-size: 0.9rem; color: var(--muted); text-decoration: line-through; font-weight: 600; }
+  .price-stack .pill { background: var(--red); color: #fff; font-size: 0.68rem; font-weight: 800; padding: 2px 9px; border-radius: 100px; letter-spacing: 0.04em; }
+  .fee-box .fb-amount { font-size: clamp(2.8rem, 12vw, 3.8rem); font-weight: 900; color: var(--green-dark); line-height: 1; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .fee-box .fb-amount .currency { font-size: 1.2rem; vertical-align: super; font-weight: 800; }
+  .fee-box .fb-pct { display: inline-block; background: var(--green-bg); border: 1px solid #bbf7d0; color: var(--green-dark); font-size: 0.72rem; font-weight: 800; padding: 3px 12px; border-radius: 100px; margin-bottom: 14px; }
+  .fee-box .fb-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; font-weight: 500; }
+
+  .ratio-strip { display: flex; align-items: center; gap: 10px; background: var(--green-bg); border: 1.5px solid #bbf7d0; border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 20px; font-size: 0.82rem; font-weight: 700; color: var(--green-dark); line-height: 1.5; }
+  .ratio-strip svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+
+  /* ── FEE BREAKDOWN ── */
+  .fee-breakdown {
+    background: #f8faf8; border-radius: var(--radius-sm);
+    border: 1px solid #d1fae5; margin-bottom: 16px; overflow: hidden;
+  }
+  .fbd-title { font-size: 0.68rem; font-weight: 800; color: var(--muted); letter-spacing: 0.09em; text-transform: uppercase; padding: 10px 14px 6px; }
+  .fbd-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; border-top: 1px solid #e9f5ee; font-size: 0.8rem; }
+  .fbd-row .fbd-l { display: flex; align-items: center; gap: 7px; color: var(--text); font-weight: 600; }
+  .fbd-row .fbd-l .fbd-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-dark); flex-shrink: 0; }
+  .fbd-row .fbd-r { font-weight: 700; color: var(--muted); }
+  .fbd-total { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-top: 2px solid #bbf7d0; background: var(--green-bg); }
+  .fbd-total .fdt-l { font-size: 0.78rem; font-weight: 800; color: var(--green-dark); }
+  .fbd-total .fdt-r { font-size: 0.95rem; font-weight: 900; color: var(--green-dark); }
+
+  /* ── BUTTONS ── */
+  .btn-primary { display: flex; align-items: center; justify-content: center; width: 100%; background: linear-gradient(160deg, #22c55e 0%, #16a34a 60%, #15803d 100%); color: #fff; font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 800; letter-spacing: 0.01em; text-transform: uppercase; padding: 18px 16px; border-radius: var(--radius-sm); border: none; cursor: pointer; text-decoration: none; box-shadow: 0 4px 20px rgba(22,163,74,0.4); transition: transform 0.15s, box-shadow 0.15s; position: relative; overflow: hidden; margin-bottom: 12px; min-height: 60px; touch-action: manipulation; text-align: center; animation: glow-btn 2.8s ease-in-out infinite; }
+  @keyframes glow-btn { 0%,100% { box-shadow: 0 4px 20px rgba(22,163,74,0.4); } 50% { box-shadow: 0 4px 32px rgba(22,163,74,0.65); } }
+  .btn-primary::after { content: ''; position: absolute; top: -50%; left: -60%; width: 35%; height: 200%; background: rgba(255,255,255,0.15); transform: skewX(-18deg); animation: shimmer 3.5s ease-in-out infinite; }
+  @keyframes shimmer { 0% { left: -60%; } 100% { left: 130%; } }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-decline { display: block; width: 100%; background: transparent; color: var(--muted); text-align: center; font-family: 'Inter', sans-serif; font-size: 0.74rem; font-weight: 600; padding: 14px 12px; line-height: 1.4; border-radius: var(--radius-sm); border: 1.5px solid var(--border); cursor: pointer; text-decoration: none; touch-action: manipulation; transition: border-color 0.15s, color 0.15s; margin-top: 4px; }
+  .btn-decline:active { border-color: var(--red); color: var(--red); }
+
+  /* ── SECURITY ── */
+  .security { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 20px; opacity: 0; animation: fadeUp 0.6s ease forwards 1.05s; }
+  .sec-badge { display: flex; align-items: center; gap: 5px; font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+  .sec-badge svg { width: 14px; height: 14px; color: var(--green-dark); }
+
+  /* ── PARTICLES ── */
+  .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .particle { position: absolute; border-radius: 50%; background: var(--green); opacity: 0; animation: floatUp linear infinite; }
+  @keyframes floatUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 10% { opacity: 0.1; } 90% { opacity: 0.05; } 100% { transform: translateY(-10vh) scale(1); opacity: 0; } }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @supports (padding-bottom: env(safe-area-inset-bottom)) { .wrapper { padding-bottom: calc(72px + env(safe-area-inset-bottom)); } }
+</style>
+</head>
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKS4B7VG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="particles" id="particles"></div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <!-- ▼ Substitua o src pelo caminho da sua logo -->
+  <img class="logo-slot" src="images/tA7pHVENjA5N.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+</div>
+
+<div class="alert-bar">📄 Seu certificado está sendo gerado — última oferta disponível</div>
+
+<div class="wrapper">
+
+  <!-- ═══ LOADING ═══ -->
+  <div id="loading">
+
+    <div class="printer-wrap">
+      <div class="printer-body">
+        <div class="printer-light"></div>
+      </div>
+      <div class="paper-out" id="paperOut">
+        <div class="paper-line"></div>
+        <div class="paper-line green"></div>
+        <div class="paper-line"></div>
+        <div class="paper-line green"></div>
+        <div class="paper-line"></div>
+      </div>
+    </div>
+
+    <div class="loading-hook">
+      Gerando seu documento<span class="typing-dots"><span></span><span></span><span></span></span><br>
+      <span class="accent" id="loadingName">compilando seus direitos</span>
+    </div>
+    <p class="loading-sub">Estamos consolidando todos os direitos identificados hoje em um único certificado oficial. Aguarde apenas alguns segundos.</p>
+
+    <div class="scan-lines" id="scanLines">
+      <div class="scan-row">
+        <span class="scan-label">Dados do titular</span>
+        <div class="scan-bar"><div class="scan-bar-fill" id="sf0"></div></div>
+        <span class="scan-status searching" id="ss0">Inserindo...</span>
+      </div>
+      <div class="scan-row">
+        <span class="scan-label">Direitos identificados</span>
+        <div class="scan-bar"><div class="scan-bar-fill" id="sf1"></div></div>
+        <span class="scan-status searching" id="ss1">Aguardando</span>
+      </div>
+      <div class="scan-row">
+        <span class="scan-label">Protocolos e números</span>
+        <div class="scan-bar"><div class="scan-bar-fill" id="sf2"></div></div>
+        <span class="scan-status searching" id="ss2">Aguardando</span>
+      </div>
+      <div class="scan-row">
+        <span class="scan-label">Assinatura digital</span>
+        <div class="scan-bar"><div class="scan-bar-fill" id="sf3"></div></div>
+        <span class="scan-status searching" id="ss3">Gerando</span>
+      </div>
+    </div>
+
+  </div><!-- /loading -->
+
+  <!-- ═══ RESULT ═══ -->
+  <div id="result">
+
+    <!-- HEADER -->
+    <div class="result-header">
+      <div class="rh-tag">🏅 Última oferta exclusiva</div>
+      <h1><span class="name-prefix" id="namePrefix"></span>seu certificado está pronto — mas precisa ser desbloqueado.</h1>
+      <p class="rh-sub">Compilamos todos os direitos identificados hoje em um único documento oficial. É a prova em papel — ou PDF — de tudo que você tem a receber.</p>
+    </div>
+
+    <!-- CERTIFICATE PREVIEW -->
+    <div class="cert-wrap">
+      <div class="cert-glow"></div>
+      <div class="cert">
+        <div class="cert-header">
+          <div class="cert-seal">🏛️</div>
+          <div class="cert-header-text">
+            <div class="cht-title">Certificado de Direitos Federais</div>
+            <div class="cht-sub">Emitido com base nos dados da sessão de consulta</div>
+          </div>
+          <div class="cert-badge">✓ Gerado</div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-field">
+            <div class="cf-label">Titular</div>
+            <div class="cf-value highlight-name" id="certName">NOME DO TITULAR</div>
+          </div>
+          <div class="cert-divider"></div>
+          <div class="cert-field">
+            <div class="cf-label">CPF (parcial)</div>
+            <div class="cf-value cert-proto" id="certCPF">***.***.**-**</div>
+          </div>
+          <div class="cert-field">
+            <div class="cf-label">Total de direitos identificados</div>
+            <div class="cf-value cert-total" id="certTotal">R$ ██████</div>
+          </div>
+          <div class="cert-divider"></div>
+          <div class="cert-field">
+            <div class="cf-label">Número do certificado</div>
+            <div class="cf-value cert-proto" id="certProto">CERT-2025-██████</div>
+          </div>
+          <div class="cert-field">
+            <div class="cf-label">Data de emissão</div>
+            <div class="cf-value" id="certDate">██/██/████</div>
+          </div>
+        </div>
+        <div class="cert-footer">
+          <span class="cf-valid">Válido por 90 dias após emissão completa</span>
+          <span class="cf-stamp">Documento verificável</span>
+        </div>
+        <!-- lock overlay -->
+        <div class="cert-locked" id="certLocked">
+          <div class="cl-icon">🔒</div>
+          <div class="cl-text">Desbloqueie por<br><span>apenas R$ 42,50</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIST OF BENEFICIARIES -->
+    <div class="list-card">
+      <h2>Outros brasileiros com certificado emitido hoje</h2>
+      <table class="bene-table">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>CPF (parcial)</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="beneTableBody"></tbody>
+      </table>
+      <div class="list-fade"></div>
+      <p class="list-more" id="listMore">+ 1.847 certificados emitidos hoje</p>
+    </div>
+
+    <!-- TOTAL PREVIEW BLURRED -->
+    <div class="preview-box">
+      <div class="pb-label">Total compilado no seu certificado</div>
+      <div class="pb-total" id="pbTotal">R$ 33.860,35</div>
+      <p class="pb-note">Soma de todos os direitos identificados ao longo desta consulta, registrados no seu certificado.</p>
+      <div class="pb-unlock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        Desbloqueie o documento completo para ver o detalhamento
+      </div>
+    </div>
+
+    <!-- WHAT'S INSIDE -->
+    <div class="inside-box">
+      <h2>O que está dentro do certificado</h2>
+      <div class="inside-item">
+        <div class="ii-icon">📋</div>
+        <div class="ii-text">
+          <div class="ii-title">Relatório completo de todos os direitos</div>
+          <div class="ii-desc">INSS, precatório, FGTS, PIS/PASEP e diferença salarial — em um único documento.</div>
+        </div>
+      </div>
+      <div class="inside-item">
+        <div class="ii-icon">🔢</div>
+        <div class="ii-text">
+          <div class="ii-title">Números de protocolo de cada benefício</div>
+          <div class="ii-desc">Referências oficiais para você apresentar ao solicitar o resgate.</div>
+        </div>
+      </div>
+      <div class="inside-item">
+        <div class="ii-icon">📅</div>
+        <div class="ii-text">
+          <div class="ii-title">Prazos e datas de vencimento</div>
+          <div class="ii-desc">Para cada direito identificado, a data máxima para ação sem perda do benefício.</div>
+        </div>
+      </div>
+      <div class="inside-item">
+        <div class="ii-icon">🛡️</div>
+        <div class="ii-text">
+          <div class="ii-title">Comprovante com assinatura digital</div>
+          <div class="ii-desc">Documento verificável que comprova seus direitos em qualquer solicitação formal.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAST OFFER -->
+    <div class="last-offer">
+      <div class="lo-icon">🚨</div>
+      <div class="lo-title">Esta é a última oferta desta sessão</div>
+      <p class="lo-text">Após sair desta página, o certificado gerado com seus dados é descartado automaticamente. Uma nova consulta precisaria ser feita do zero — sem garantia de que os mesmos valores ainda estarão disponíveis.</p>
+    </div>
+
+    <!-- FEE BOX + BUTTONS -->
+    <div class="fee-box">
+      <p class="fb-label">O certificado reúne 4 serviços em um único pagamento:</p>
+
+      <!-- BREAKDOWN TABLE -->
+      <div class="fee-breakdown">
+        <div class="fbd-title">Composição do valor</div>
+        <div class="fbd-row">
+          <span class="fbd-l"><span class="fbd-dot"></span>Emissão do certificado digital</span>
+          <span class="fbd-r">R$ 14,90</span>
+        </div>
+        <div class="fbd-row">
+          <span class="fbd-l"><span class="fbd-dot"></span>Registro de protocolo por benefício (×5)</span>
+          <span class="fbd-r">R$ 12,50</span>
+        </div>
+        <div class="fbd-row">
+          <span class="fbd-l"><span class="fbd-dot"></span>Assinatura digital verificável</span>
+          <span class="fbd-r">R$ 7,90</span>
+        </div>
+        <div class="fbd-row">
+          <span class="fbd-l"><span class="fbd-dot"></span>Armazenamento seguro por 90 dias</span>
+          <span class="fbd-r">R$ 7,20</span>
+        </div>
+        <div class="fbd-total">
+          <span class="fdt-l">Total do pacote</span>
+          <span class="fdt-r">R$ 42,50</span>
+        </div>
+      </div>
+
+      <div class="price-stack">
+        <span class="orig">R$ 97,00</span>
+        <span class="pill">–56% último desconto</span>
+      </div>
+      <div class="fb-amount"><span class="currency">R$</span> 42<span class="currency">,50</span></div>
+      <div class="fb-pct">menos de 0,13% do total de direitos documentados</div>
+      <p class="fb-desc">
+        Por R$ 42,50 você recebe os 4 serviços acima em um único pacote — o documento oficial que comprova tudo que foi identificado hoje. <strong>Sem ele, é como se essa consulta nunca tivesse existido.</strong>
+      </p>
+
+      <div class="ratio-strip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline>
+        </svg>
+        R$ 42,50 para documentar <strong>R$ 33.860,35</strong> em direitos — retorno de <strong>797×</strong>.
+      </div>
+
+      <!-- CTA PRINCIPAL → CHECKOUT -->
+      <!-- ▼ Insira aqui a URL do seu checkout -->
+      <a id="checkoutLink" href="https://www.pagamentos-seguro.link/checkout/764a0dd2-7c6e-48c7-aafe-0ade1aa545ea" class="btn-primary">
+        🔓 Desbloquear meu certificado por R$ 42,50
+      </a>
+
+      <!-- CTA RECUSA → SAÍDA -->
+      <!-- ▼ Insira aqui a URL da página de saída -->
+      <a id="exitLink" href="#SUA_PAGINA_DE_SAIDA" class="btn-decline">
+        Não, dispenso o documento e encerro minha consulta
+      </a>
+    </div>
+
+    <!-- SECURITY -->
+    <div class="security">
+      <div class="sec-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        Pagamento seguro
+      </div>
+      <div class="sec-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        Protegido pela LGPD
+      </div>
+      <div class="sec-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        Entrega imediata por e-mail
+      </div>
+    </div>
+
+  </div><!-- /result -->
+</div><!-- /wrapper -->
+
+<script>
+(function () {
+
+  /* ── PARTICLES ── */
+  const pc = document.getElementById('particles');
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const s = 3 + Math.random() * 5;
+    p.style.cssText = `left:${Math.random()*100}vw;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*14}s;`;
+    pc.appendChild(p);
+  }
+
+  /* ── PARAMS / UTMs ── */
+  const params   = new URLSearchParams(location.search);
+  const UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','fbclid','gclid','ttclid','src','sck'];
+
+  const rawName   = params.get('nome') || params.get('name') || '';
+  const nameParts = rawName.trim().split(/\s+/).filter(Boolean);
+  const firstName_cap = nameParts.length
+    ? nameParts[0].charAt(0).toUpperCase() + nameParts[0].slice(1).toLowerCase()
+    : '';
+  const fullName_cap = nameParts.length
+    ? nameParts.map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ')
+    : 'Titular';
+
+  /* update loading hook */
+  if (firstName_cap) {
+    const el = document.getElementById('loadingName');
+    if (el) el.textContent = 'compilando seus direitos, ' + firstName_cap;
+  }
+
+  /* ── buildURL ── */
+  function buildURL(base) {
+    if (!base || base.startsWith('#')) return base;
+    const q = new URLSearchParams();
+    for (const [k, v] of params.entries()) { if (v) q.set(k, v); }
+    UTM_KEYS.forEach(k => { const v = params.get(k) || params.get(k.toUpperCase()); if (v) q.set(k, v); });
+    return base + (base.includes('?') ? '&' : '?') + q.toString();
+  }
+
+  /* ── UPDATE LINKS ── */
+  ['checkoutLink','exitLink'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && !el.getAttribute('href').startsWith('#SEU_') && !el.getAttribute('href').startsWith('#SUA_')) {
+      el.href = buildURL(el.getAttribute('href'));
+    }
+  });
+
+  /* ── BACK REDIRECT ── */
+  // ▼ Insira abaixo a URL para onde o botão Voltar deve redirecionar
+  const BACK_URL = '#SEU_BACK_REDIRECT_AQUI';
+  history.pushState({ page: 'upsell5' }, '', location.href);
+  window.addEventListener('popstate', () => {
+    if (BACK_URL && !BACK_URL.startsWith('#')) window.location.href = buildURL(BACK_URL);
+  });
+
+  /* ── LOADING SCAN ORCHESTRATION ── */
+  const scanSchedule = [
+    [200,  900],
+    [1300, 900],
+    [2400, 900],
+    [3400, 700],
+  ];
+  const scanDone = ['✓ Inserido', '✓ Compilado', '✓ Registrado', '✓ Assinado'];
+  scanSchedule.forEach(([delay, dur], i) => {
+    setTimeout(() => {
+      const fill = document.getElementById('sf' + i);
+      const st   = document.getElementById('ss' + i);
+      if (fill) { fill.style.transition = `width ${dur}ms ease`; fill.style.width = '100%'; }
+      if (st) { st.className = 'scan-status analyzing'; st.textContent = 'Processando...'; }
+      setTimeout(() => {
+        if (st) { st.className = 'scan-status found'; st.textContent = scanDone[i]; }
+      }, dur);
+    }, delay);
+  });
+
+  const TOTAL_LOAD = 3400 + 700 + 600;
+  setTimeout(() => {
+    const loadEl = document.getElementById('loading');
+    loadEl.style.transition = 'opacity 0.35s';
+    loadEl.style.opacity = '0';
+    setTimeout(() => {
+      loadEl.style.display = 'none';
+      populateResult();
+      document.getElementById('result').classList.add('visible');
+      setTimeout(revealTotal, 800);
+    }, 350);
+  }, TOTAL_LOAD);
+
+  /* ── POPULATE RESULT ── */
+  function populateResult() {
+    /* name in header */
+    if (firstName_cap) document.getElementById('namePrefix').textContent = firstName_cap + ', ';
+
+    /* certificate fields */
+    const today = new Date();
+    const fmtDate = d => d.toLocaleDateString('pt-BR');
+    const certNum = 'CERT-2025-' + Math.floor(100000 + Math.random() * 900000);
+    const cpfMask = '***.' + Math.floor(100 + Math.random() * 900) + '.**-**';
+
+    document.getElementById('certName').textContent  = fullName_cap || 'Titular da Consulta';
+    document.getElementById('certCPF').textContent   = cpfMask;
+    document.getElementById('certTotal').textContent = 'R$ 33.860,35';
+    document.getElementById('certProto').textContent = certNum;
+    document.getElementById('certDate').textContent  = fmtDate(today);
+
+    /* build beneficiaries table */
+    buildBeneTable();
+  }
+
+  /* ── BENEFICIARIES TABLE ── */
+  const fakeEntries = [
+    { name: 'Adriana Souza Lima',       cpf: '***.082.**-**', total: 'R$ 29.417,00' },
+    { name: 'Benedito Ferreira Costa',  cpf: '***.341.**-**', total: 'R$ 41.200,50' },
+    { name: 'Cláudia R. Nascimento',    cpf: '***.503.**-**', total: 'R$ 18.760,88' },
+    { name: 'Domingos A. Cavalcante',   cpf: '***.617.**-**', total: 'R$ 52.340,00' },
+    // lead inserted here at position 4
+    { name: 'Fernanda T. Barbosa',      cpf: '***.729.**-**', total: 'R$ 22.915,34' },
+    { name: 'Gilberto C. Rodrigues',    cpf: '***.834.**-**', total: 'R$ 37.450,00' },
+    { name: 'Helena S. Almeida',        cpf: '***.915.**-**', total: 'R$ 14.618,77' },
+    { name: 'Ivan P. Moraes',           cpf: '***.023.**-**', total: 'R$ 28.930,00' },
+    { name: 'Josefa B. Silva',          cpf: '***.147.**-**', total: 'R$ 19.275,40' },
+  ];
+
+  function buildBeneTable() {
+    const tbody = document.getElementById('beneTableBody');
+    const rows  = [...fakeEntries];
+    const leadCPF = '***.4' + Math.floor(10 + Math.random() * 90) + '.**-**';
+    rows.splice(4, 0, {
+      name:  fullName_cap || 'Titular da Consulta',
+      cpf:   leadCPF,
+      total: 'R$ 33.860,35',
+      isLead: true
+    });
+
+    rows.forEach(r => {
+      const tr = document.createElement('tr');
+      if (r.isLead) {
+        tr.className = 'lead-row';
+        tr.innerHTML = `
+          <td><span class="hl-name">${r.name}</span><span class="lead-arrow">◄ você</span></td>
+          <td>${r.cpf}</td>
+          <td><span class="hl-val">${r.total}</span></td>`;
+      } else {
+        tr.innerHTML = `<td>${r.name}</td><td>${r.cpf}</td><td>${r.total}</td>`;
+      }
+      tbody.appendChild(tr);
+    });
+
+    /* stagger row reveal */
+    Array.from(tbody.querySelectorAll('tr')).forEach((tr, i) => {
+      tr.style.cssText = 'opacity:0;transition:opacity 0.3s ease;';
+      setTimeout(() => { tr.style.opacity = '1'; }, 80 + i * 55);
+    });
+  }
+
+  /* ── REVEAL TOTAL (unblur) ── */
+  function revealTotal() {
+    const el = document.getElementById('pbTotal');
+    if (el) {
+      el.classList.add('reveal');
+      setTimeout(() => {
+        el.classList.add('pop');
+        el.addEventListener('animationend', () => el.classList.remove('pop'), { once: true });
+      }, 500);
+    }
+  }
+
+  /* ── COUNTDOWN TIMER 1h ── */
+  let timeLeft = 3600;
+  // no timer shown on this page — last offer has no countdown pressure needed
+  // but keep for potential future use
+
+})();
+</script>
+
+
+</body></html>
