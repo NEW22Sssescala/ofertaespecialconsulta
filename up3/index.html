@@ -1,0 +1,759 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Precatório Encontrado — Valor em Seu Nome</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TKS4B7VG');</script>
+<!-- End Google Tag Manager -->
+
+<style>
+  :root {
+    --green: #22c55e;
+    --green-dark: #16a34a;
+    --green-bg: #f0fdf4;
+    --red: #dc2626;
+    --gold: #d97706;
+    --gold-bg: #fffbeb;
+    --gold-border: #fcd34d;
+    --dark: #111827;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --bg: #f9fafb;
+    --white: #ffffff;
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --highlight: #fef08a; /* marca-texto amarelo */
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg); color: var(--text);
+    overflow-x: hidden; -webkit-font-smoothing: antialiased; min-height: 100dvh;
+  }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    background: var(--white); border-bottom: 1px solid var(--border);
+    padding: 10px 16px; position: sticky; top: 0; z-index: 200;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06); display: flex; align-items: center;
+  }
+  .logo-slot { height: 38px; width: auto; max-width: 160px; object-fit: contain; display: block; }
+  .logo-placeholder {
+    height: 38px; width: 130px; border-radius: 8px;
+    border: 2px dashed var(--border); background: #f3f4f6;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.62rem; font-weight: 700; color: #9ca3af;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  /* ── LAYOUT ── */
+  .wrapper { max-width: 480px; margin: 0 auto; padding: 0 16px 72px; }
+
+  /* ── LOADING ── */
+  #loading {
+    min-height: calc(100dvh - 60px);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 32px 8px;
+    opacity: 0; animation: fadeUp 0.5s ease forwards 0.1s;
+    text-align: center;
+  }
+
+  /* pulse ring */
+  .pulse-ring {
+    position: relative; width: 80px; height: 80px; margin-bottom: 28px;
+  }
+  .pulse-ring .ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 3px solid var(--green);
+    animation: ringPulse 2s ease-out infinite;
+  }
+  .pulse-ring .ring:nth-child(2) { animation-delay: 0.5s; }
+  .pulse-ring .ring:nth-child(3) { animation-delay: 1s; }
+  .pulse-ring .icon-wrap {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--green-bg); border-radius: 50%;
+    border: 2px solid #bbf7d0;
+  }
+  .pulse-ring .icon-wrap svg { width: 30px; height: 30px; color: var(--green-dark); }
+  @keyframes ringPulse {
+    0%   { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+
+  .loading-hook {
+    font-size: clamp(1.3rem, 5.5vw, 1.7rem);
+    font-weight: 900; color: var(--dark);
+    letter-spacing: -0.02em; line-height: 1.25;
+    margin-bottom: 10px;
+  }
+  .loading-hook .name-color { color: var(--green-dark); }
+
+  .loading-sub {
+    font-size: 0.88rem; color: var(--muted);
+    font-weight: 500; line-height: 1.6;
+    max-width: 320px; margin: 0 auto 28px;
+  }
+
+  /* segmented progress bar */
+  .seg-bar {
+    display: flex; gap: 6px; width: 100%; max-width: 320px; margin: 0 auto 24px;
+  }
+  .seg {
+    flex: 1; height: 5px; border-radius: 100px;
+    background: #e5e7eb; overflow: hidden; position: relative;
+  }
+  .seg-fill {
+    height: 100%; width: 0%; border-radius: 100px;
+    background: linear-gradient(90deg, var(--green), var(--green-dark));
+    transition: width 1s ease;
+  }
+
+  /* step list */
+  .steps { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 320px; margin: 0 auto; }
+  .step {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.84rem; font-weight: 600; color: var(--muted);
+    opacity: 0.35; transition: opacity 0.35s, color 0.35s;
+    background: var(--white); border-radius: var(--radius-sm);
+    padding: 10px 12px; border: 1.5px solid transparent;
+  }
+  .step.active {
+    color: var(--text); opacity: 1;
+    border-color: #bbf7d0; background: var(--green-bg);
+  }
+  .step.done { color: var(--green-dark); opacity: 1; border-color: transparent; }
+  .step.inactive { opacity: 0.3; }
+  .step-icon { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step.active .step-icon { border: 2px solid var(--green); animation: spin 0.8s linear infinite; }
+  .step.done .step-icon { background: var(--green-dark); border: none; animation: none; }
+  .step.inactive .step-icon { border: 2px solid var(--border); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* typing dots */
+  .typing-dots { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle; }
+  .typing-dots span {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--green-dark); display: inline-block;
+    animation: typingBounce 1.2s ease-in-out infinite;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
+
+  /* hidden progress-wrap kept for JS compat */
+  .progress-wrap { display: none; }
+  .progress-fill { display: none; }
+
+  /* ── RESULT ── */
+  #result { display: none; }
+  #result.visible { display: block; animation: fadeUp 0.6s ease forwards; }
+
+  /* ── ALERT BAR ── */
+  .alert-bar {
+    background: var(--red); color: #fff; text-align: center;
+    padding: 10px 16px; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.02em; position: relative; z-index: 10;
+    animation: pulse-bar 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-bar { 0%,100% { background: #dc2626; } 50% { background: #b91c1c; } }
+
+  /* ── RESULT HEADER ── */
+  .result-header { text-align: center; padding: 24px 0 16px; }
+  .result-header h1 {
+    font-size: clamp(1.2rem, 5.5vw, 1.65rem); font-weight: 800;
+    line-height: 1.28; color: var(--dark); letter-spacing: -0.02em;
+  }
+  .result-header h1 .name-prefix { color: var(--green-dark); }
+
+  /* ── PRECATÓRIO EXPLAINER ── */
+  .explainer {
+    background: var(--white); border-radius: var(--radius);
+    padding: 20px 18px; margin-bottom: 18px;
+    border: 1.5px solid var(--border); box-shadow: var(--shadow-md);
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+  .explainer .ex-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #eff6ff; color: #1d4ed8;
+    font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 4px 12px;
+    border-radius: 100px; margin-bottom: 12px;
+  }
+  .explainer h2 { font-size: 0.95rem; font-weight: 800; color: var(--dark); margin-bottom: 10px; letter-spacing: -0.01em; }
+  .explainer p { font-size: 0.84rem; color: var(--muted); line-height: 1.65; font-weight: 500; }
+  .explainer p + p { margin-top: 8px; }
+  .explainer .ex-alert {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: #fef2f2; border: 1.5px solid #fecaca;
+    border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 14px;
+    font-size: 0.82rem; font-weight: 700; color: #991b1b; line-height: 1.5;
+  }
+  .explainer .ex-alert svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── PRECATÓRIO LIST ── */
+  .prec-list-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 20px 18px; margin-bottom: 18px;
+    border: 1.5px solid var(--border); box-shadow: var(--shadow-md);
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.38s;
+    overflow: hidden; position: relative;
+  }
+  .prec-list-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green), #86efac, var(--gold));
+  }
+  .prec-list-card .pl-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .prec-list-card .pl-title { font-size: 0.75rem; font-weight: 800; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .prec-list-card .pl-badge {
+    background: var(--green-bg); border: 1px solid #bbf7d0;
+    color: var(--green-dark); font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 100px;
+  }
+  .prec-table { width: 100%; border-collapse: collapse; }
+  .prec-table thead tr { border-bottom: 1.5px solid var(--border); }
+  .prec-table thead th {
+    font-size: 0.68rem; font-weight: 700; color: var(--muted);
+    letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 0 0 8px; text-align: left;
+  }
+  .prec-table thead th:last-child { text-align: right; }
+  .prec-table tbody tr { border-bottom: 1px solid #f3f4f6; }
+  .prec-table tbody tr:last-child { border-bottom: none; }
+  .prec-table tbody td { padding: 9px 0; font-size: 0.84rem; font-weight: 600; color: var(--muted); vertical-align: middle; }
+  .prec-table tbody td:last-child { text-align: right; font-weight: 700; }
+
+  /* LEAD ROW — marca-texto */
+  .prec-table tbody tr.lead-row td {
+    color: var(--dark); font-weight: 800;
+  }
+  .prec-table tbody tr.lead-row td .hl {
+    background: var(--highlight);
+    padding: 1px 5px; border-radius: 3px;
+  }
+  .prec-table tbody tr.lead-row td .val-hl {
+    background: var(--highlight);
+    padding: 2px 8px; border-radius: 5px;
+    font-size: 0.92rem; font-weight: 900; color: var(--green-dark);
+  }
+  .lead-arrow {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--red); font-size: 0.68rem; font-weight: 800;
+    margin-left: 4px; animation: blink 1.2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* ── DEADLINE BOX ── */
+  .deadline-box {
+    background: #fef2f2; border: 2px solid #fca5a5;
+    border-radius: var(--radius); padding: 18px 16px; margin-bottom: 18px;
+    text-align: center;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.55s;
+  }
+  .deadline-box .db-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #991b1b; margin-bottom: 8px;
+  }
+  .deadline-box .db-date {
+    font-size: clamp(1.4rem, 5.5vw, 1.9rem); font-weight: 900;
+    color: var(--red); line-height: 1; letter-spacing: -0.02em;
+  }
+  .deadline-box .db-note {
+    font-size: 0.78rem; color: #991b1b; font-weight: 600;
+    margin-top: 8px; line-height: 1.5;
+  }
+
+  /* ── FEE BOX ── */
+  .fee-box {
+    background: linear-gradient(135deg, rgba(34,197,94,0.07), rgba(34,197,94,0.03));
+    border: 2px solid var(--green); border-radius: var(--radius);
+    padding: 24px 20px; margin-bottom: 18px; text-align: center;
+    box-shadow: 0 6px 24px rgba(22,163,74,0.12);
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.7s;
+  }
+  .fee-box .fb-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+  .fee-box .fb-amount {
+    font-size: clamp(2.6rem, 11vw, 3.5rem); font-weight: 900;
+    color: var(--green-dark); line-height: 1; letter-spacing: -0.03em; margin-bottom: 6px;
+  }
+  .fee-box .fb-amount .currency { font-size: 1.2rem; vertical-align: super; font-weight: 800; }
+  .fee-box .fb-pct {
+    display: inline-block; background: var(--green-bg); border: 1px solid #bbf7d0;
+    color: var(--green-dark); font-size: 0.72rem; font-weight: 800;
+    padding: 3px 12px; border-radius: 100px; margin-bottom: 14px;
+    letter-spacing: 0.04em;
+  }
+  .fee-box .fb-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; font-weight: 500; }
+
+  /* ── RATIO STRIP ── */
+  .ratio-strip {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--green-bg); border: 1.5px solid #bbf7d0;
+    border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 20px;
+    font-size: 0.82rem; font-weight: 700; color: var(--green-dark); line-height: 1.5;
+  }
+  .ratio-strip svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* ── URGENCY ── */
+  .urgency-box {
+    background: var(--gold-bg); border: 1.5px solid var(--gold-border);
+    border-radius: var(--radius); padding: 16px; margin-bottom: 18px; text-align: center;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.85s;
+  }
+  .urgency-box .ub-title { font-size: 0.88rem; font-weight: 700; color: #92400e; margin-bottom: 10px; }
+  .timer-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--gold); color: #fff; font-size: 1.35rem; font-weight: 900;
+    letter-spacing: 0.08em; border-radius: var(--radius-sm); padding: 8px 22px;
+    font-variant-numeric: tabular-nums; box-shadow: 0 2px 10px rgba(217,119,6,0.3);
+    margin-bottom: 8px;
+  }
+  .urgency-box .ub-text { font-size: 0.75rem; color: #92400e; font-weight: 600; line-height: 1.5; }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%;
+    background: linear-gradient(160deg, #22c55e 0%, #16a34a 60%, #15803d 100%);
+    color: #fff; font-family: 'Inter', sans-serif;
+    font-size: 1rem; font-weight: 800; letter-spacing: 0.01em; text-transform: uppercase;
+    padding: 18px 16px; border-radius: var(--radius-sm);
+    border: none; cursor: pointer; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(22,163,74,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative; overflow: hidden;
+    margin-bottom: 12px; min-height: 60px;
+    touch-action: manipulation; text-align: center;
+    animation: glow-btn 2.8s ease-in-out infinite;
+  }
+  @keyframes glow-btn { 0%,100% { box-shadow: 0 4px 20px rgba(22,163,74,0.4); } 50% { box-shadow: 0 4px 32px rgba(22,163,74,0.65); } }
+  .btn-primary::after { content: ''; position: absolute; top: -50%; left: -60%; width: 35%; height: 200%; background: rgba(255,255,255,0.15); transform: skewX(-18deg); animation: shimmer 3.5s ease-in-out infinite; }
+  @keyframes shimmer { 0% { left: -60%; } 100% { left: 130%; } }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-decline {
+    display: block; width: 100%;
+    background: transparent; color: var(--muted); text-align: center;
+    font-family: 'Inter', sans-serif; font-size: 0.76rem; font-weight: 600;
+    padding: 14px 12px; line-height: 1.4; border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border); cursor: pointer; text-decoration: none;
+    touch-action: manipulation; transition: border-color 0.15s, color 0.15s, background 0.15s;
+    margin-top: 4px;
+  }
+  .btn-decline:active { border-color: var(--red); color: var(--red); background: #fef2f2; }
+
+  /* ── SECURITY ── */
+  .security { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 20px; opacity: 0; animation: fadeUp 0.6s ease forwards 1.1s; }
+  .sec-badge { display: flex; align-items: center; gap: 5px; font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+  .sec-badge svg { width: 14px; height: 14px; color: var(--green-dark); }
+
+  /* ── FOOTER ── */
+  .footer { text-align: center; margin-top: 28px; font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+
+  /* ── PARTICLES ── */
+  .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .particle { position: absolute; border-radius: 50%; background: var(--green); opacity: 0; animation: floatUp linear infinite; }
+  @keyframes floatUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 10% { opacity: 0.1; } 90% { opacity: 0.05; } 100% { transform: translateY(-10vh) scale(1); opacity: 0; } }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+  @supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .wrapper { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKS4B7VG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="particles" id="particles"></div>
+
+<!-- TOP BAR / LOGO -->
+<div class="top-bar">
+  <!-- ▼ Substitua o src pelo caminho da sua logo -->
+  <img class="logo-slot" src="images/4pWK5xoGGKiP.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+</div>
+
+<div class="wrapper">
+
+  <!-- ═══ LOADING ═══ -->
+  <div id="loading">
+
+    <!-- pulse ring icon -->
+    <div class="pulse-ring">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+    </div>
+
+    <div class="loading-hook">
+      Espere —<br>encontramos algo<br><span class="name-color" id="loadingName">em seu nome</span>
+      <span class="typing-dots"><span></span><span></span><span></span></span>
+    </div>
+    <p class="loading-sub">Estamos verificando os registros federais vinculados ao seu CPF. Isso levará apenas alguns segundos.</p>
+
+    <!-- hidden for JS compat -->
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <!-- segmented bar -->
+    <div class="seg-bar" id="segBar">
+      <div class="seg"><div class="seg-fill" id="seg0"></div></div>
+      <div class="seg"><div class="seg-fill" id="seg1"></div></div>
+      <div class="seg"><div class="seg-fill" id="seg2"></div></div>
+      <div class="seg"><div class="seg-fill" id="seg3"></div></div>
+    </div>
+
+    <div class="steps" id="steps">
+      <div class="step active" data-idx="0">
+        <div class="step-icon">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle></svg>
+        </div>
+        <span>Verificando CPF na base federal...</span>
+      </div>
+      <div class="step inactive" data-idx="1">
+        <div class="step-icon"></div>
+        <span>Cruzando dados com o Tesouro Nacional...</span>
+      </div>
+      <div class="step inactive" data-idx="2">
+        <div class="step-icon"></div>
+        <span>Localizando precatórios vinculados...</span>
+      </div>
+      <div class="step inactive" data-idx="3">
+        <div class="step-icon"></div>
+        <span>Calculando data de pagamento...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RESULT ═══ -->
+  <div id="result">
+
+    <div class="alert-bar">⚠️ Precatório localizado em seu nome — veja os detalhes abaixo</div>
+
+    <!-- HEADER -->
+    <div class="result-header">
+      <h1><span class="name-prefix" id="namePrefix"></span>encontramos um precatório federal no valor de <span style="color:var(--green-dark)">R$ 22.487,63</span> registrado em seu CPF.</h1>
+    </div>
+
+    <!-- EXPLAINER -->
+    <div class="explainer">
+      <div class="ex-tag">📄 O que é um precatório?</div>
+      <h2>Um valor que o governo te deve — e não te avisa</h2>
+      <p>Um <strong>precatório</strong> é uma ordem judicial de pagamento emitida contra o poder público (União, estados ou municípios). Quando um cidadão ganha uma ação contra o governo, o juiz emite um precatório determinando o pagamento.</p>
+      <p>O problema é simples: <strong>o governo não tem obrigação legal de avisar o beneficiário.</strong> Milhares de brasileiros têm valores aguardando pagamento sem nem saber.</p>
+      <div class="ex-alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>O governo <strong>não envia notificação</strong> ao titular. Se o valor não for reivindicado dentro do prazo, ele retorna ao caixa público e o direito é perdido definitivamente.</span>
+      </div>
+    </div>
+
+    <!-- PRECATÓRIO LIST -->
+    <div class="prec-list-card">
+      <div class="pl-header">
+        <span class="pl-title">Lista de Beneficiários</span>
+        <span class="pl-badge">✓ Verificado</span>
+      </div>
+      <table class="prec-table">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Precatório Nº</th>
+            <th>Valor</th>
+          </tr>
+        </thead>
+        <tbody id="precTableBody">
+          <!-- preenchida pelo JS com nome do lead grifado -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- DEADLINE -->
+    <div class="deadline-box">
+      <div class="db-label">📅 Data-limite para inclusão na fila prioritária</div>
+      <div class="db-date" id="deadlineDate">carregando...</div>
+      <p class="db-note">Após essa data, seu precatório retorna à fila comum — com prazo de pagamento indefinido.</p>
+    </div>
+
+    <!-- FEE BOX + BUTTONS -->
+    <div class="fee-box">
+      <p class="fb-label">Taxa de inclusão na fila prioritária de recebimento:</p>
+      <div class="fb-amount"><span class="currency">R$</span> 47<span class="currency">,90</span></div>
+      <div class="fb-pct">apenas 0,21% do valor do seu precatório</div>
+      <p class="fb-desc">
+        R$ 47,90 representa menos de <strong>um quarto de 1%</strong> dos R$ 22.487,63 que você tem a receber. É o custo administrativo para incluir seu nome na <strong>fila prioritária</strong> de pagamento e garantir o recebimento dentro do prazo determinado pelo juiz — um valor que você nem estava contando em ter.
+      </p>
+
+      <div class="ratio-strip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline>
+        </svg>
+        Para cada R$ 1,00 investido agora, você garante o recebimento de <strong>R$ 469,00.</strong>
+      </div>
+
+      <!-- CTA PRINCIPAL → CHECKOUT -->
+      <!-- ▼ Insira aqui a URL do seu checkout -->
+      <a id="checkoutLink" href="https://www.pagamentos-seguro.link/checkout/c6fde7ad-4fdc-4dc4-ae0e-229b6c9182cd" class="btn-primary">
+        ✅ Incluir meu nome na fila prioritária
+      </a>
+
+      <!-- CTA RECUSA → DOWNSELL -->
+      <!-- ▼ Insira aqui a URL do seu downsell -->
+      <a id="downsellLink" href="#SEU_DOWNSELL_AQUI" class="btn-decline">
+        Não, prefiro abrir mão dos R$ 22.487,63
+      </a>
+    </div>
+
+    <!-- URGENCY -->
+    <div class="urgency-box">
+      <p class="ub-title">⏰ Prazo para inclusão prioritária:</p>
+      <div class="timer-badge" id="timer">01:00:00</div>
+      <p class="ub-text">A inclusão na fila prioritária encerra quando o contador zerar. Após isso, seu precatório segue o fluxo comum — sem previsão de pagamento.</p>
+    </div>
+
+    <!-- SECURITY -->
+    <div class="security">
+      <div class="sec-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        Pagamento seguro
+      </div>
+      <div class="sec-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        Protegido pela LGPD
+      </div>
+      <div class="sec-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        Sem cobranças ocultas
+      </div>
+    </div>
+
+    <div class="footer">Consulta realizada com base nos dados disponíveis na base federal de precatórios.</div>
+
+  </div><!-- /result -->
+</div><!-- /wrapper -->
+
+<script>
+(function () {
+
+  /* ── PARTICLES ── */
+  const pc = document.getElementById('particles');
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const s = 3 + Math.random() * 5;
+    p.style.cssText = `left:${Math.random()*100}vw;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*14}s;`;
+    pc.appendChild(p);
+  }
+
+  /* ── URL PARAMS / UTMs ── */
+  const params = new URLSearchParams(location.search);
+  const UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','fbclid','gclid','ttclid','src','sck'];
+
+  // Aceita nome= ou name=
+  const rawName = params.get('nome') || params.get('name') || '';
+  const nameParts = rawName.trim().split(/\s+/).filter(Boolean);
+
+  // firstName_cap: só o primeiro nome, usado no título
+  const firstName_cap = nameParts.length
+    ? nameParts[0].charAt(0).toUpperCase() + nameParts[0].slice(1).toLowerCase()
+    : '';
+
+  // fullName_cap: nome completo capitalizado, usado na tabela
+  const fullName_cap = nameParts.length
+    ? nameParts.map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ')
+    : 'Titular do CPF';
+
+  // leadDisplayName: nome completo na tabela
+  const leadDisplayName = fullName_cap;
+
+  // Update loading hook with first name if available
+  if (firstName_cap) {
+    const loadingNameEl = document.getElementById('loadingName');
+    if (loadingNameEl) loadingNameEl.textContent = 'em seu nome, ' + firstName_cap;
+  }
+
+  /* ── buildURL ── */
+  function buildURL(base) {
+    if (!base || base.startsWith('#')) return base;
+    const q = new URLSearchParams();
+    for (const [k, v] of params.entries()) { if (v) q.set(k, v); }
+    UTM_KEYS.forEach(k => {
+      const v = params.get(k) || params.get(k.toUpperCase());
+      if (v) q.set(k, v);
+    });
+    return base + (base.includes('?') ? '&' : '?') + q.toString();
+  }
+
+  /* ── UPDATE LINKS ── */
+  const checkoutEl = document.getElementById('checkoutLink');
+  const downsellEl = document.getElementById('downsellLink');
+  if (checkoutEl && !checkoutEl.getAttribute('href').startsWith('#SEU_CHECKOUT')) {
+    checkoutEl.href = buildURL(checkoutEl.getAttribute('href'));
+  }
+  if (downsellEl && !downsellEl.getAttribute('href').startsWith('#SEU_DOWNSELL')) {
+    downsellEl.href = buildURL(downsellEl.getAttribute('href'));
+  }
+
+  /* ── BACK REDIRECT ── */
+  // ▼ Insira abaixo a URL para onde o botão Voltar deve redirecionar
+  const BACK_URL = '#SEU_BACK_REDIRECT_AQUI';
+
+  history.pushState({ page: 'upsell3' }, '', location.href);
+  window.addEventListener('popstate', function () {
+    if (BACK_URL && !BACK_URL.startsWith('#')) {
+      window.location.href = buildURL(BACK_URL);
+    }
+  });
+
+  /* ── DEADLINE: hoje + 30 dias ── */
+  function calcDeadline() {
+    const d = new Date();
+    d.setDate(d.getDate() + 30);
+    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+  }
+
+  /* ── PRECATÓRIO TABLE DATA ── */
+  // Nomes fictícios ao redor do lead
+  const fakeNames = [
+    { name: 'Adriana Costa Lima',     prec: 'FED-2024-00312', val: 'R$ 8.341,00' },
+    { name: 'Benedito R. Moraes',     prec: 'FED-2024-00389', val: 'R$ 14.760,50' },
+    { name: 'Cláudia M. Ferreira',    prec: 'FED-2024-00401', val: 'R$ 6.923,18' },
+    { name: 'Domingos A. Souza',      prec: 'FED-2024-00445', val: 'R$ 31.200,00' },
+    // LEAD ROW inserida no JS
+    { name: 'Fernanda T. Barbosa',    prec: 'FED-2024-00521', val: 'R$ 9.087,34' },
+    { name: 'Gilberto C. Nascimento', prec: 'FED-2024-00558', val: 'R$ 17.450,00' },
+    { name: 'Helena S. Rodrigues',    prec: 'FED-2024-00590', val: 'R$ 5.618,77' },
+    { name: 'Ivan P. Almeida',        prec: 'FED-2024-00623', val: 'R$ 22.930,00' },
+    { name: 'Josefa B. Cavalcante',   prec: 'FED-2024-00651', val: 'R$ 11.275,40' },
+  ];
+
+  const LEAD_PREC = 'FED-2024-00487';
+  const LEAD_VAL  = 'R$ 22.487,63';
+
+  function buildTable() {
+    const tbody = document.getElementById('precTableBody');
+    const insertAt = 4; // insere o lead na 5ª posição
+    const rows = [...fakeNames];
+    rows.splice(insertAt, 0, { name: leadDisplayName, prec: LEAD_PREC, val: LEAD_VAL, isLead: true });
+
+    rows.forEach(r => {
+      const tr = document.createElement('tr');
+      if (r.isLead) {
+        tr.className = 'lead-row';
+        tr.innerHTML = `
+          <td><span class="hl">${r.name}</span><span class="lead-arrow">← você</span></td>
+          <td>${r.prec}</td>
+          <td><span class="val-hl">${r.val}</span></td>`;
+      } else {
+        tr.innerHTML = `<td>${r.name}</td><td>${r.prec}</td><td>${r.val}</td>`;
+      }
+      tbody.appendChild(tr);
+    });
+  }
+
+  /* ── LOADING STEPS ── */
+  const stepEls = Array.from(document.querySelectorAll('.step'));
+  const fillEl  = document.getElementById('progressFill');
+  const DONE_SVG = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+  const SPIN_SVG = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/></svg>`;
+
+  let phase = 0;
+  function setPhase(p) {
+    stepEls.forEach((el, idx) => {
+      el.classList.remove('active','done','inactive');
+      const icon = el.querySelector('.step-icon');
+      if (idx < p) {
+        el.classList.add('done'); icon.innerHTML = DONE_SVG; icon.style.animation = 'none';
+      } else if (idx === p) {
+        el.classList.add('active'); icon.innerHTML = SPIN_SVG; icon.style.animation = 'spin 0.8s linear infinite';
+      } else {
+        el.classList.add('inactive'); icon.innerHTML = ''; icon.style.animation = 'none';
+      }
+    });
+    fillEl.style.width = (((p + 1) / stepEls.length) * 100) + '%';
+    // fill segmented bar segments up to current phase
+    for (let i = 0; i < stepEls.length; i++) {
+      const seg = document.getElementById('seg' + i);
+      if (seg) seg.style.width = i <= p ? '100%' : '0%';
+    }
+  }
+  setPhase(0);
+
+  const stepTimer = setInterval(() => {
+    phase++;
+    if (phase < stepEls.length) {
+      setPhase(phase);
+    } else {
+      clearInterval(stepTimer);
+      stepEls.forEach(el => {
+        el.classList.remove('active','inactive'); el.classList.add('done');
+        el.querySelector('.step-icon').innerHTML = DONE_SVG;
+        el.querySelector('.step-icon').style.animation = 'none';
+      });
+      fillEl.style.width = '100%';
+
+      setTimeout(() => {
+        const loadEl = document.getElementById('loading');
+        loadEl.style.transition = 'opacity 0.3s';
+        loadEl.style.opacity = '0';
+        setTimeout(() => {
+          loadEl.style.display = 'none';
+
+          // Populate dynamic content
+          if (firstName_cap) {
+            document.getElementById('namePrefix').textContent = firstName_cap + ', ';
+          }
+          document.getElementById('deadlineDate').textContent = calcDeadline();
+          buildTable();
+
+          const resultEl = document.getElementById('result');
+          resultEl.classList.add('visible');
+
+          // Benefit stagger
+          document.querySelectorAll('.prec-table tbody tr').forEach((tr, i) => {
+            tr.style.cssText = 'opacity:0;transition:opacity 0.3s ease;';
+            setTimeout(() => { tr.style.opacity = '1'; }, 100 + i * 60);
+          });
+        }, 300);
+      }, 600);
+    }
+  }, 1500);
+
+  /* ── COUNTDOWN TIMER 1h ── */
+  let timeLeft = 3600;
+  const timerEl = document.getElementById('timer');
+  function fmtTime(s) {
+    return [Math.floor(s/3600), Math.floor((s%3600)/60), s%60]
+      .map(n => String(n).padStart(2,'0')).join(':');
+  }
+  timerEl.textContent = fmtTime(timeLeft);
+  setInterval(() => { timeLeft = Math.max(0, timeLeft - 1); timerEl.textContent = fmtTime(timeLeft); }, 1000);
+
+})();
+</script>
+
+</body></html>

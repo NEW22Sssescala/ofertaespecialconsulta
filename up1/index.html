@@ -1,0 +1,659 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Ressarcimento INSS — Consulte seu Valor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TKS4B7VG');</script>
+<!-- End Google Tag Manager -->
+
+<style>
+  :root {
+    --green: #22c55e;
+    --green-dark: #16a34a;
+    --green-mid: #15803d;
+    --green-light: #dcfce7;
+    --green-bg: #f0fdf4;
+    --red: #dc2626;
+    --gold: #d97706;
+    --gold-bg: #fffbeb;
+    --gold-border: #fcd34d;
+    --dark: #111827;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --bg: #f9fafb;
+    --white: #ffffff;
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+
+  /* ── HEADER / LOGO ── */
+  .top-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+  }
+  .logo-slot {
+    height: 38px;
+    width: auto;
+    max-width: 160px;
+    object-fit: contain;
+    display: block;
+  }
+  .logo-placeholder {
+    height: 38px;
+    width: 130px;
+    border-radius: 8px;
+    border: 2px dashed var(--border);
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: #9ca3af;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── LAYOUT ── */
+  .wrapper {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 72px;
+  }
+
+  /* ── LOADING SCREEN ── */
+  #loading {
+    padding: 40px 0 32px;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards 0.1s;
+  }
+  #loading h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: #e5e7eb;
+    border-radius: 100px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--green-dark));
+    border-radius: 100px;
+    width: 0%;
+    transition: width 1.2s ease;
+  }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+  .step {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.88rem; font-weight: 600;
+    color: var(--muted);
+    opacity: 0.4;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .step.active   { color: var(--text); opacity: 1; }
+  .step.done     { color: var(--green-dark); opacity: 1; }
+  .step.inactive { opacity: 0.3; }
+
+  .step-icon {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+  }
+  .step.active .step-icon {
+    border: 2px solid var(--green);
+    animation: spin 0.8s linear infinite;
+  }
+  .step.done .step-icon {
+    background: var(--green-dark);
+    border: none;
+    animation: none;
+  }
+  .step.inactive .step-icon { border: 2px solid var(--border); }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── RESULT SCREEN ── */
+  #result { display: none; }
+  #result.visible {
+    display: block;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  /* ALERT BAR (result) */
+  .alert-bar {
+    background: var(--red);
+    color: #fff;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin: 20px -16px 0;
+    animation: pulse-bar 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-bar {
+    0%,100% { background: #dc2626; }
+    50%      { background: #b91c1c; }
+  }
+
+  /* HEADLINE */
+  .result-header { text-align: center; padding: 24px 0 16px; }
+  .result-header h1 {
+    font-size: clamp(1.25rem, 5.5vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--dark);
+    letter-spacing: -0.02em;
+  }
+  .result-header h1 .name-prefix { color: var(--green-dark); }
+
+  /* VALUE BOX */
+  .value-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    margin: 0 0 20px;
+    border: 1.5px solid #bbf7d0;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .value-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green), #86efac, var(--gold));
+  }
+  .vb-sub {
+    font-size: 0.8rem; color: var(--muted); font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .vb-amount {
+    font-size: clamp(2.4rem, 10vw, 3.2rem);
+    font-weight: 900;
+    color: var(--green-dark);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    display: inline-block;
+  }
+  .vb-amount.pop { animation: popScale 0.35s ease forwards; }
+  @keyframes popScale {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  .vb-law {
+    font-size: 0.78rem; color: var(--muted); margin-top: 10px;
+    line-height: 1.5; font-weight: 500;
+  }
+  .vb-fee {
+    font-size: 0.85rem; font-weight: 700;
+    color: var(--green-dark); margin-top: 8px;
+  }
+
+  /* PROGRESS (decorative small) */
+  .progress-deco {
+    background: #e5e7eb;
+    border-radius: 100px;
+    height: 6px;
+    overflow: hidden;
+    max-width: 70%;
+    margin: 10px auto 0;
+  }
+  .progress-deco-fill {
+    height: 100%;
+    width: 2%;
+    background: linear-gradient(90deg, var(--green), var(--green-dark));
+    border-radius: 100px;
+    transition: width 1.5s ease 0.3s;
+  }
+
+  /* URGENCY BOX */
+  .urgency-box {
+    background: var(--gold-bg);
+    border: 1.5px solid var(--gold-border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .urgency-box p {
+    font-size: 0.88rem; font-weight: 700;
+    color: #92400e; line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  .urgency-box p strong { color: #78350f; }
+  .timer-badge {
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    background: var(--gold);
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    border-radius: var(--radius-sm);
+    padding: 8px 22px;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 2px 10px rgba(217,119,6,0.3);
+  }
+
+  /* BUTTONS */
+  .btn-primary {
+    display: flex;
+    align-items: center; justify-content: center;
+    width: 100%;
+    background: linear-gradient(160deg, #22c55e 0%, #16a34a 60%, #15803d 100%);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem; font-weight: 800;
+    letter-spacing: 0.02em; text-transform: uppercase;
+    padding: 18px 16px;
+    border-radius: var(--radius-sm);
+    border: none; cursor: pointer; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(22,163,74,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative; overflow: hidden;
+    margin-bottom: 12px;
+    min-height: 60px;
+    touch-action: manipulation;
+    text-align: center;
+    animation: glow-btn 2.8s ease-in-out infinite;
+  }
+  @keyframes glow-btn {
+    0%,100% { box-shadow: 0 4px 20px rgba(22,163,74,0.4); }
+    50%      { box-shadow: 0 4px 32px rgba(22,163,74,0.65); }
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; top: -50%; left: -60%;
+    width: 35%; height: 200%;
+    background: rgba(255,255,255,0.15);
+    transform: skewX(-18deg);
+    animation: shimmer 3.5s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0% { left: -60%; } 100% { left: 130%; } }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-decline {
+    display: block; width: 100%;
+    background: transparent; color: var(--muted);
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.76rem; font-weight: 600;
+    padding: 14px 12px; line-height: 1.4;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    cursor: pointer; text-decoration: none;
+    touch-action: manipulation;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .btn-decline:active {
+    border-color: var(--red); color: var(--red); background: #fef2f2;
+  }
+
+  /* SECURITY */
+  .security {
+    display: flex; justify-content: center;
+    align-items: center; gap: 16px;
+    flex-wrap: wrap; margin-top: 20px;
+  }
+  .sec-badge {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 0.7rem; color: var(--muted); font-weight: 700;
+  }
+  .sec-badge svg { width: 14px; height: 14px; color: var(--green-dark); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 500;
+    padding-bottom: 8px;
+  }
+
+  /* PARTICLES */
+  .particles {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .particle {
+    position: absolute; border-radius: 50%;
+    background: var(--green); opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: 0.1; }
+    90%  { opacity: 0.05; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .wrapper { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKS4B7VG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="particles" id="particles"></div>
+
+<!-- TOP BAR / LOGO -->
+<div class="top-bar">
+  <!-- Substitua o src abaixo pelo caminho da sua logo -->
+  <img class="logo-slot" src="images/FzzVHnSn5U50.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+</div>
+
+<div class="wrapper">
+
+  <!-- ═══ LOADING ═══ -->
+  <div id="loading">
+    <h2>Carregando dados...</h2>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step active" data-idx="0">
+        <div class="step-icon">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle></svg>
+        </div>
+        <span>Verificando CPF...</span>
+      </div>
+      <div class="step inactive" data-idx="1">
+        <div class="step-icon"></div>
+        <span>Verificando Nome Completo...</span>
+      </div>
+      <div class="step inactive" data-idx="2">
+        <div class="step-icon"></div>
+        <span>Verificando Data de Nascimento...</span>
+      </div>
+      <div class="step inactive" data-idx="3">
+        <div class="step-icon"></div>
+        <span>Calculando valores...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RESULT ═══ -->
+  <div id="result">
+
+    <div class="alert-bar">⚠️ ATENÇÃO, AVISO IMPORTANTE!</div>
+
+    <div class="result-header">
+      <h1><span class="name-prefix" id="namePrefix"></span>analisamos seus dados e encontramos um valor adicional significativo que você tem a receber devido a juros de mora.</h1>
+    </div>
+
+    <!-- VALUE BOX -->
+    <div class="value-box">
+      <div class="vb-sub">Valor adicional a ser recebido:</div>
+      <div class="vb-amount" id="value">R$ 0,00</div>
+      <p class="vb-law">Este valor foi gerado devido aos juros de mora e ajustes pela <strong>Lei 13.846/2019</strong>.</p>
+      <p class="vb-fee">Taxa administrativa: R$ <span id="adminFee">52,34</span> (2% do total)</p>
+      <div class="progress-deco">
+        <div class="progress-deco-fill" id="decoDots"></div>
+      </div>
+    </div>
+
+    <!-- URGENCY / TIMER -->
+    <div class="urgency-box">
+      <p>Garanta o pagamento prioritário com uma taxa de <strong>R$ <span id="adminFee2">52,34</span></strong>. Oferta disponível por tempo limitado!</p>
+      <div class="timer-badge" id="timer">01:00:00</div>
+    </div>
+
+    <!-- CTA PRINCIPAL -->
+    <a id="checkoutLink" href="https://www.pagamentos-seguro.link/checkout/17b8db86-d53c-4c81-922d-73d599f83193" class="btn-primary">
+      ✅ Garantir meu ressarcimento!
+    </a>
+
+    <!-- CTA RECUSA → DOWNSELL -->
+    <a id="downsellLink" href="downsell.html" class="btn-decline">
+      Não, prefiro continuar sem pagamento prioritário
+    </a>
+
+    <!-- SECURITY -->
+    <div class="security">
+      <div class="sec-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        Pagamento seguro
+      </div>
+      <div class="sec-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        Protegido pela LGPD
+      </div>
+      <div class="sec-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        Sem cobranças ocultas
+      </div>
+    </div>
+
+  </div><!-- /result -->
+
+  <div class="footer">Este canal é exclusivo para segurados com benefício ativo.</div>
+
+</div><!-- /wrapper -->
+
+<script>
+(function () {
+  /* ── PARTICLES ── */
+  const pc = document.getElementById('particles');
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const s = 3 + Math.random() * 5;
+    p.style.cssText = `left:${Math.random()*100}vw;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*14}s;`;
+    pc.appendChild(p);
+  }
+
+  /* ── URL PARAMS ── */
+  const params = new URLSearchParams(location.search);
+
+  // UTM params to capture and forward
+  const UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','fbclid','gclid','ttclid','src','sck'];
+
+  // Name: accepts both nome= and name=, first word only
+  const rawName = params.get('nome') || params.get('name') || '';
+  const firstName = rawName.trim().split(/\s+/)[0];
+  const firstName_cap = firstName
+    ? firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase()
+    : '';
+
+  const TARGET = 2734.22;
+  const FEE    = 52.34;
+
+  /* ── NAME PREFIX ── */
+  if (firstName_cap) {
+    document.getElementById('namePrefix').textContent = firstName_cap + ', ';
+  }
+
+  /* ── BUILD URL: repassa UTMs + nome + params extra ── */
+  function buildURL(base) {
+    const q = new URLSearchParams();
+
+    // 1. Repassa todos os parâmetros recebidos (UTMs, name, etc.)
+    for (const [key, value] of params.entries()) {
+      if (value) q.set(key, value);
+    }
+
+    // 2. Garante que UTMs estejam presentes mesmo se vieram em maiúsculo/variação
+    UTM_KEYS.forEach(k => {
+      const v = params.get(k) || params.get(k.toUpperCase());
+      if (v) q.set(k, v);
+    });
+
+    // 3. Dados da oferta
+    q.set('value',     TARGET.toFixed(2));
+    q.set('fee',       FEE.toFixed(2));
+    q.set('timestamp', Date.now());
+
+    return base + '?' + q.toString();
+  }
+
+  document.getElementById('checkoutLink').href = buildURL('https://www.pagamentos-seguro.link/checkout/17b8db86-d53c-4c81-922d-73d599f83193');
+  document.getElementById('downsellLink').href  = buildURL('downsell.html');
+
+  /* ── BACK REDIRECT → DOWNSELL (com UTMs) ── */
+  history.pushState({ page: 'upsell' }, '', location.href);
+  window.addEventListener('popstate', function () {
+    window.location.href = buildURL('downsell.html');
+  });
+
+  /* ── LOADING STEPS ── */
+  const stepEls   = Array.from(document.querySelectorAll('.step'));
+  const fillEl    = document.getElementById('progressFill');
+  const DONE_SVG  = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+  const SPIN_SVG  = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/></svg>`;
+
+  let phase = 0;
+
+  function setPhase(p) {
+    stepEls.forEach((el, idx) => {
+      el.classList.remove('active', 'done', 'inactive');
+      const icon = el.querySelector('.step-icon');
+      if (idx < p) {
+        el.classList.add('done');
+        icon.innerHTML = DONE_SVG;
+        icon.style.animation = 'none';
+      } else if (idx === p) {
+        el.classList.add('active');
+        icon.innerHTML = SPIN_SVG;
+        icon.style.animation = 'spin 0.8s linear infinite';
+      } else {
+        el.classList.add('inactive');
+        icon.innerHTML = '';
+        icon.style.animation = 'none';
+      }
+    });
+    const pct = ((p + 1) / stepEls.length) * 100;
+    fillEl.style.width = pct + '%';
+  }
+
+  setPhase(0);
+
+  const stepTimer = setInterval(() => {
+    phase++;
+    if (phase < stepEls.length) {
+      setPhase(phase);
+    } else {
+      clearInterval(stepTimer);
+      // Mark all done
+      stepEls.forEach(el => {
+        el.classList.remove('active', 'inactive');
+        el.classList.add('done');
+        el.querySelector('.step-icon').innerHTML = DONE_SVG;
+        el.querySelector('.step-icon').style.animation = 'none';
+      });
+      fillEl.style.width = '100%';
+
+      // Transition to result
+      setTimeout(() => {
+        const loadEl = document.getElementById('loading');
+        loadEl.style.transition = 'opacity 0.3s';
+        loadEl.style.opacity = '0';
+        setTimeout(() => {
+          loadEl.style.display = 'none';
+          const resultEl = document.getElementById('result');
+          resultEl.classList.add('visible');
+          startCountUp();
+          // Animate decorative progress bar
+          setTimeout(() => {
+            document.getElementById('decoDots').style.width = '98%';
+          }, 400);
+        }, 300);
+      }, 600);
+    }
+  }, 1500);
+
+  /* ── COUNT-UP ── */
+  function startCountUp() {
+    const el      = document.getElementById('value');
+    const duration = 1600;
+    const start    = performance.now();
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function fmt(v) {
+      return 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function frame(now) {
+      const t = Math.min((now - start) / duration, 1);
+      el.textContent = fmt(TARGET * easeOut(t));
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        el.textContent = fmt(TARGET);
+        el.classList.add('pop');
+        el.addEventListener('animationend', () => el.classList.remove('pop'), { once: true });
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ── COUNTDOWN TIMER (1h) ── */
+  let timeLeft = 3600;
+  const timerEl = document.getElementById('timer');
+  function fmtTime(s) {
+    const h = Math.floor(s / 3600).toString().padStart(2, '0');
+    const m = Math.floor((s % 3600) / 60).toString().padStart(2, '0');
+    const sec = (s % 60).toString().padStart(2, '0');
+    return `${h}:${m}:${sec}`;
+  }
+  timerEl.textContent = fmtTime(timeLeft);
+  setInterval(() => {
+    timeLeft = Math.max(0, timeLeft - 1);
+    timerEl.textContent = fmtTime(timeLeft);
+  }, 1000);
+})();
+</script>
+
+
+</body></html>
